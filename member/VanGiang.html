@@ -1,0 +1,491 @@
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Trịnh Văn Giang</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+html { scroll-behavior: smooth; }
+body { color:#fff; background:#111; }
+
+/* Header */
+header {
+position: fixed;
+top: 0; left: 0; width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 50px;
+background: linear-gradient(135deg, rgba(0,20,50,0.85), rgba(0,40,80,0.95));
+box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+backdrop-filter: blur(10px);
+border-bottom: 2px solid rgba(72,202,228,0.4);
+z-index: 1000;
+transition: all 0.4s ease;
+}
+
+header h2 {
+color: #00b4d8;
+font-weight: 700;
+font-size: 1.8rem;
+text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+transition: 0.3s;
+}
+
+header h2:hover {
+color: #48cae4;
+text-shadow: 2px 2px 15px rgba(0,180,216,0.8);
+}
+
+nav a {
+margin-left: 25px;
+color: #caf0f8;
+text-decoration: none;
+font-weight: 500;
+position: relative;
+transition: 0.3s;
+}
+
+nav a::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -5px;
+width: 0;
+height: 2px;
+background: #48cae4;
+transition: 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+width: 100%;
+}
+
+nav a:hover {
+color: #48cae4;
+text-shadow: 0 0 10px rgba(72,202,228,0.7);
+transform: scale(1.05);
+}
+
+
+/* Section chung */
+section {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+background-size: cover;
+background-position: center;
+position: relative;
+opacity: 0;
+transform: translateY(50px) scale(0.95);
+transition: all 1s ease-in-out;
+padding: 50px 20px;
+border-radius: 20px;
+box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 0 50px rgba(72,202,228,0.2);
+}
+
+section::before {
+content: "";
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+z-index: 0;
+border-radius: 20px;
+transition: all 0.6s ease;
+}
+
+section.visible {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+
+section:hover::before {
+background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+box-shadow: 0 0 40px rgba(72,202,228,0.3) inset;
+}
+
+/* Card */
+  .card {
+    background: rgba(0,0,30,0.7); border-radius:20px; padding:20px 25px; margin:15px 0;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.7); transition:0.4s; max-width:700px;
+  }
+  .card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.85); }
+
+/* Hero */
+.hero { flex-direction:row; justify-content:space-around; align-items:center; background: url('https://i.pinimg.com/1200x/d7/08/fa/d708fadeb88d2e02574db5e82cb5a963.jpg') center/cover no-repeat fixed; }
+.hero-text { max-width:500px; position:relative; z-index:1; }
+.hero-text h1 { font-size:3rem; font-weight:700; margin-bottom:15px; background: linear-gradient(90deg,#48cae4,#00b4d8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-shadow:2px 2px 10px rgba(0,0,0,0.6); }
+.hero-text h2 { font-size:1.5rem; color:#48cae4; font-weight:600; margin-bottom:15px; text-shadow:1px 1px 6px rgba(0,0,0,0.5); }
+.hero-text p { line-height:1.7; font-size:1.05rem; color:#f0f8ff; margin-bottom:30px; text-shadow:1px 1px 6px rgba(0,0,0,0.5); }
+
+.btn { display:inline-block; background: linear-gradient(90deg,#00b4d8,#48cae4); color:#fff; padding:12px 25px; border-radius:12px; text-decoration:none; font-weight:600; transition:0.3s; margin:0 5px; box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+.btn:hover { transform:scale(1.05); box-shadow:0 8px 20px rgba(0,0,0,0.5); }
+
+.hero-img img {
+  width:350px;
+  border-radius:25px;
+  box-shadow:
+    0 0 15px #48cae4,   /* glow nhẹ quanh ảnh */
+    0 0 30px #00b4d8,   /* glow mạnh hơn */
+    0 10px 40px rgba(0,0,0,0.5); /* bóng cứng */
+  animation: float 4s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+  border: 3px solid rgba(72,202,228,0.7); /* bo viền sáng */
+}
+
+/* Social */
+.social {
+display: flex;
+gap: 25px;
+margin-top: 30px;
+justify-content: center;
+position: relative;
+z-index: 1;
+}
+
+.social a {
+color: #90e0ef;
+font-size: 1.7rem;
+transition: all 0.4s ease;
+position: relative;
+}
+
+.social a::after {
+content: "";
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 0; height: 0;
+border-radius: 50%;
+background: rgba(72, 228, 142, 0.4);
+opacity: 0;
+transition: all 0.4s ease;
+z-index: -1;
+}
+
+.social a:hover::after {
+width: 120%;
+height: 120%;
+opacity: 1;
+}
+
+.social a:hover {
+color: #48cae4;
+transform: scale(1.4) rotate(-10deg);
+text-shadow: 0 0 15px rgba(72,202,228,0.8), 0 0 25px rgba(72,202,228,0.5);
+}
+
+
+/* Section text */
+section h2 { font-size:2.5rem; color:#040505; margin-bottom:20px; text-shadow:1px 1px 8px rgba(0,0,0,0.6); position:relative; z-index:1; }
+section p, section ul { font-size:1.1rem; line-height:1.8; color:#f0f8ff; text-align:left; margin:auto; position:relative; z-index:1; }
+section ul { list-style:none; margin-top:20px; padding:0; }
+section ul li { margin-bottom:10px; padding:10px 15px; border-radius:12px; transition:0.3s; background: rgba(0,0,0,0.3); display:flex; align-items:center; }
+section ul li i { margin-right:12px; color:#48cae4; font-size:1.2rem; }
+section ul li:hover { background:rgba(72,202,228,0.2); }
+
+/* Backgrounds */
+#thongtin { background: url('https://i.pinimg.com/1200x/50/52/cf/5052cfda55c68a5cfb079088e5e36fb5.jpg') center/cover no-repeat fixed; }
+#kinhnghiem { background: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed; }
+#kynang { background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed; }
+#lienhe { background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed; }
+
+/* Float animation */
+@keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-15px); } }
+@keyframes neonPulse {
+  0%,100% { text-shadow: 0 0 5px #48cae4, 0 0 10px #3700ff; }
+  50% { text-shadow: 0 0 15px #48cae4, 0 0 30px #00b4d8; }
+}
+
+.hero-text h1 {
+  animation: neonPulse 5s infinite alternate;
+}
+.hero-text h2 {
+  animation: neonPulse 5s infinite alternate;
+}
+
+</style>
+</head>
+<body>
+
+
+<header>
+  <h2>Văn Giang</h2>
+  <nav>
+    <a href="#hero" class="active">Trang chủ</a>
+    <a href="#thongtin">Thông tin</a>
+    <a href="#kinhnghiem">Kinh nghiệm</a>
+    <a href="#kynang">Kỹ năng</a>
+    <a href="#lienhe">Liên hệ</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <h1>Xin chào, mình là Trịnh Văn Giang</h1>
+    <h2>Thiết kế giao diện & Trưởng nhóm</h2>
+    <p>Mình đảm nhận vai trò trưởng nhóm, phụ trách thiết kế tổng thể và tối ưu trải nghiệm người dùng.</p>
+    <a href="#" class="btn">Tải CV</a>
+    <a href="http://127.0.0.1:5500/index.html" class="btn">Quay về Trang chủ</a>
+    <div class="social">
+      <a href="https://www.facebook.com/van.giang.10840?locale=vi_VN"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-github"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="../assets/z7114138151085_79e83babbee5c2b88be29aa3133193f8.jpg" alt="Trịnh Văn Giang">
+  </div>
+</section>
+
+<section id="thongtin">
+  <h2>Thông tin</h2>
+  <div class="card">
+    <p>Mình là Trịnh Văn Giang, trưởng nhóm thiết kế tại ĐH Bình Dương với 2 năm kinh nghiệm trong UI/UX.</p>
+    <ul>
+      <li><i class="fa-solid fa-graduation-cap"></i>Học vấn: Cử nhân Công nghệ Thông tin – Đại học Bình Dương </li>
+      <li><i class="fa-solid fa-paintbrush"></i>Sở thích: Thiết kế, vẽ tay, chơi bóng rổ, đọc sách công nghệ</li>
+      <li><i class="fa-solid fa-project-diagram"></i>Dự án nổi bật: Website thương mại điện tử, app quản lý công việc</li>
+    </ul>
+  </div>
+</section>
+
+<section id="kinhnghiem">
+  <h2>Kinh nghiệm</h2>
+  <div class="card">
+    <ul>
+      <li><i class="fa-solid fa-code"></i>Dự án Website Portfolio cá nhân – Thiết kế và lập trình giao diện (2024)</li>
+      <li><i class="fa-solid fa-gamepad"></i>Dự án Game 2D Unity – Thiết kế UI và gameplay cơ bản (2024)</li>
+      <li><i class="fa-solid fa-graduation-cap"></i>Tham gia Hackathon Sinh viên – Giải pháp App quản lý công việc (2023)</li>
+      <li><i class="fa-solid fa-users"></i>Thành viên CLB CNTT trường – Học nhóm, hỗ trợ thiết kế UI/UX (2023 – nay)</li>
+    </ul>
+    <p>Qua các dự án này, mình học được lập trình front-end, thiết kế giao diện người dùng, quản lý thời gian và teamwork hiệu quả.</p>
+  </div>
+</section>
+
+<section id="kynang">
+  <h2>Kỹ năng</h2>
+
+
+  <div class="card">
+    <ul>
+      <li><i class="fa-solid fa-pencil-ruler"></i>UI/UX: Figma, Adobe XD, Sketch</li>
+      <li><i class="fa-solid fa-code"></i>Lập trình front-end: HTML, CSS, JavaScript</li>
+      <li><i class="fa-solid fa-clipboard-list"></i>Quản lý dự án: Agile, Scrum, Trello, Jira</li>
+      <li><i class="fa-solid fa-image"></i>Đồ họa: Photoshop, Illustrator</li>
+      <li><i class="fa-solid fa-users"></i>Kỹ năng mềm: Teamwork, giao tiếp, giải quyết vấn đề</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lienhe">
+  <h2>Liên hệ</h2>
+  <div class="contact-card">
+    <p id="contactInfoText">Hãy để lại thông tin của bạn, mình sẽ phản hồi sớm nhất!</p>
+    <form id="contactForm">
+      <input type="text" name="name" placeholder="Họ và tên" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Nội dung tin nhắn" rows="5" required></textarea>
+      <button type="submit" class="btn">Gửi đi</button>
+    </form>
+    <div id="successMessage">
+      <i class="fa-solid fa-circle-check"></i>
+      <p>Cảm ơn! Thông tin của bạn đã được gửi thành công.</p>
+      <button id="closeSuccess" class="btn">Đóng</button>
+    </div>
+  </div>
+
+  <style>
+    /* giữ nguyên toàn bộ style trước đó */
+  </style>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    const closeSuccess = document.getElementById('closeSuccess');
+    const contactInfoText = document.getElementById('contactInfoText');
+
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      contactInfoText.style.display = 'none'; // ẩn chữ hướng dẫn
+      successMessage.style.display = 'block';
+      contactForm.reset();
+    });
+
+    closeSuccess.addEventListener('click', () => {
+      successMessage.style.display = 'none';
+      contactInfoText.style.display = 'block'; // hiện lại chữ hướng dẫn
+    });
+  </script>
+
+</section>
+
+
+<style>
+  /* Form Contact */
+  #lienhe form {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+  }
+  #lienhe input, #lienhe textarea {
+    padding:12px 15px;
+    border-radius:12px;
+    border:none;
+    outline:none;
+    font-size:1rem;
+    transition:0.3s;
+  }
+  #lienhe input:focus, #lienhe textarea:focus {
+    box-shadow: 0 0 8px #48cae4;
+  }
+
+  #successMessage {
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background: rgba(0,0,30,0.9);
+    padding:30px 20px;
+    border-radius:20px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.7);
+    margin-top:20px;
+    text-align:center;
+    color:#fff;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  #successMessage i {
+    font-size:3rem;
+    color:#00ffea;
+    margin-bottom:15px;
+  }
+
+  #successMessage p {
+    font-size:1.2rem;
+    margin-bottom:20px;
+  }
+
+  #successMessage button {
+    background: linear-gradient(90deg,#00b4d8,#48cae4);
+    color:#fff;
+    padding:10px 25px;
+    border-radius:12px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  #successMessage button:hover {
+    transform: scale(1.05);
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('successMessage');
+  const closeBtn = document.getElementById('closeSuccess');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // Ngăn submit thật
+    form.style.display = 'none'; // Ẩn form
+    success.style.display = 'flex'; // Hiện thông báo
+  });
+
+  closeBtn.addEventListener('click', () => {
+    success.style.display = 'none';
+    form.style.display = 'flex';
+    form.reset();
+  });
+</script>
+
+
+<style>
+  #lienhe {
+    background: linear-gradient(135deg, rgba(0, 180, 216,0.4), rgba(72,202,228,0.4)), 
+                url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:50px 20px;
+    text-align:center;
+    color:#fff;
+    transition: all 1s ease-in-out;
+  }
+
+  #lienhe h2 {
+    font-size:3rem;
+    color:#48cae4;
+    margin-bottom:30px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.5);
+  }
+
+  .contact-card {
+    background: rgba(0,0,30,0.6);
+    padding:40px 30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    max-width:700px;
+    width:100%;
+    animation: fadeInUp 1.2s ease forwards;
+  }
+
+  .contact-card p {
+    font-size:1.2rem;
+    margin-bottom:25px;
+    line-height:1.6;
+    text-shadow:1px 1px 6px rgba(0,0,0,0.3);
+  }
+
+  .contact-items { display:flex; flex-direction:column; gap:15px; text-align:left; }
+  .contact-item { display:flex; align-items:center; gap:15px; font-size:1.1rem; }
+  .contact-item i { font-size:1.5rem; color:#00b4d8; transition:0.3s; }
+  .contact-item i:hover { color:#48cae4; transform:scale(1.2); }
+  .contact-item a { color:#48cae4; text-decoration:none; transition:0.3s; }
+  .contact-item a:hover { text-decoration:underline; }
+
+  @keyframes fadeInUp {
+    0% { opacity:0; transform:translateY(50px); }
+    100% { opacity:1; transform:translateY(0); }
+  }
+</style>
+
+
+<script>
+// Scroll animation
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(section => observer.observe(section));
+
+// Menu active
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let fromTop = window.scrollY + 100;
+  navLinks.forEach(link => {
+    const section = document.querySelector(link.hash);
+    if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+});
+</script>
+</body>
+</html>

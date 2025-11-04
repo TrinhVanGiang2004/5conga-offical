@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Nguyễn Thị Ngọc Nga</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background: #f4faff;
+      color: #333;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .portfolio-page {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 30px;
+      background: #e6f2ff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 30px;
+    }
+
+    .portfolio-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portfolio-img {
+      width: 280px;
+      height: 350px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .portfolio-info {
+      max-width: 600px;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .skills {
+      margin-top: 20px;
+    }
+
+    .skills li {
+      margin-bottom: 8px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 30px;
+      background: #0077b6;
+      color: white;
+      text-decoration: none;
+      padding: 10px 25px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      background: #023e8a;
+    }
+
+    .social-links {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links a {
+      color: #0077b6;
+      font-size: 1.4rem;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #023e8a;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-page fade-in">
+    <header>
+      <h1>Nguyễn Thị Ngọc Nga</h1>
+      <p>Phụ trách logic nghiệp vụ (Back-End)</p>
+    </header>
+
+    <div class="portfolio-container">
+      <img src="../assets/ngocnga123.jpg" alt="Nguyễn Thị Ngọc Nga" class="portfolio-img">
+
+      <div class="portfolio-info">
+        <h2>Giới thiệu</h2>
+        <p>Mình phụ trách phát triển các chức năng xử lý dữ liệu, lưu trữ và quản lý danh sách công việc cho ứng dụng.  
+        Mục tiêu là xây dựng hệ thống hoạt động ổn định, bảo mật và dễ mở rộng.</p>
+
+        <h2>Kỹ năng</h2>
+        <ul class="skills">
+          <li>Node.js, Express</li>
+          <li>MySQL</li>
+          <li>API RESTful</li>
+          <li>Phân tích & thiết kế hệ thống</li>
+        </ul>
+
+        <h2>Liên hệ</h2>
+        <p><i class="fa-solid fa-envelope"></i> ngan@example.com</p>
+        <p><i class="fa-solid fa-phone"></i> 0901 234 567</p>
+
+        <!-- ==== MẠNG XÃ HỘI ==== -->
+        <div class="social-links">
+          <a href="https://www.facebook.com/Ntnn.31205" target="_blank" title="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+          <a href="https://github.com" target="_blank" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://instagram.com" target="_blank" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+
+        <a href="../index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Quay lại trang nhóm</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
